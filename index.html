@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head><script>
 // 기존 Apps Script 배포 /exec 주소 (계산기 전용)
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2ZlzR_oiiSD8ddR94fa42cHnt6lbjOCNSp-m15JJ7D2Y6AJ9LnlvZeR4u9pAf6W7eAg/exec';
-</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 생애주기 연봉 계산기(v1.9)</title>
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 생애주기 연봉 계산기(v2.0)</title>
 <style>
 :root{--ink:#25252b;--muted:#686571;--purple:#655474;--accent:#826d99;--line:#ded9e4;--bg:#f3f1f5;--green:#23724e;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:3px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #9774bb}button{border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);padding:9px 14px;cursor:pointer;font-weight:600}button:hover{background:#f3edf8}button:disabled{opacity:.5;cursor:wait}.primary{background:var(--purple);color:#fff;border-color:var(--purple)}.primary:hover{background:#4c3c5b}.danger{color:#9c3434}.quiet{color:var(--muted)}.header{background:#51435f;color:white;border-bottom:5px solid #ab96bb}.header-inner{max-width:1280px;margin:auto;padding:24px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.header h1{margin:0;font-size:clamp(21px,3vw,29px);letter-spacing:-1px;font-weight:800}.subtitle{color:#e1d8eb;font-size:13px;margin-top:5px}.header button{background:#625170;color:white;border-color:#907ba4}.topnav{background:#fff;border-bottom:1px solid var(--line)}.nav-inner{max-width:1280px;margin:auto;display:flex;gap:4px;padding:0 24px;overflow:auto}.nav-inner button{border:0;border-radius:0;background:transparent;white-space:nowrap;padding:15px 18px;color:var(--muted);border-bottom:3px solid transparent}.nav-inner button.active{color:var(--purple);border-bottom-color:var(--purple)}main{max-width:1280px;margin:auto;padding:20px 24px 60px}.panel{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);padding:22px;margin-bottom:18px;border-radius:4px}h2{font-size:21px;margin:0 0 16px;letter-spacing:-.45px}h3{font-size:16px;margin:12px 0}.help{font-size:12px;color:var(--muted);margin:8px 0}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.fields label,.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}input,select,textarea{max-width:100%;min-width:0;border:1px solid #c9c4d1;border-radius:3px;padding:9px;background:#fff;color:var(--ink)}input[type=checkbox]{accent-color:var(--purple);width:16px;height:16px}input[type=number]{font-variant-numeric:tabular-nums}.checks{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}.checks label{display:flex;gap:6px;align-items:center}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0}.bar>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--purple);margin-bottom:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.stat{background:#f4f0f7;border-left:3px solid #8c779f;padding:14px 12px}.stat span{font-size:12px;color:#655474;display:block}.stat strong{display:block;font-size:clamp(17px,2.3vw,26px);letter-spacing:-.7px;font-variant-numeric:tabular-nums}.scroll{overflow:auto;max-height:620px;border:1px solid var(--line)}table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #e8e5eb;padding:9px 10px;white-space:nowrap;text-align:right}th{background:#eeeaf2;color:#43384d;font-weight:700;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}.monthly th:first-child,.monthly td:first-child{position:sticky;left:0;background:#faf8fc;z-index:2}.monthly th:first-child{z-index:3}.cellbtn{padding:2px 5px;border:0;font-weight:400;color:#333;background:transparent;font-size:13px}.cellbtn:hover{background:#eee6fa;color:#4a3563}.edited{background:#fff3d6;font-weight:700}.totalrow td{font-weight:700;background:#f2edf7}.footer{background:#eeeaf2;color:#625b6a;padding:16px 20px;font-size:12px;border-top:1px solid var(--line)}.notice{background:#fff7e3;border-left:4px solid #d6a146;padding:10px 12px;margin:10px 0;font-size:13px}.success{color:var(--green)}.error{color:#a33131}.hidden,[hidden]{display:none!important}.tag{display:inline-block;border:1px solid #d9d1e3;background:#f3eef8;color:#56436c;font-size:12px;padding:2px 7px;border-radius:3px}dialog{border:1px solid #a99ab6;border-radius:5px;max-width:min(92vw,530px);width:100%;padding:23px;box-shadow:0 12px 35px #0002}dialog::backdrop{background:#24182e77}.modalfields{display:grid;grid-template-columns:1fr;gap:10px}textarea{width:100%;resize:vertical;min-height:150px;font-family:ui-monospace,monospace;font-size:13px}.chart{width:100%;height:auto;min-height:210px;margin-top:8px}.status{min-height:25px;font-size:13px;color:var(--purple)}#adminPanel .fields{grid-template-columns:repeat(3,1fr)}.legend{display:flex;gap:18px;font-size:12px;color:#555;flex-wrap:wrap}.legend b{display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:5px}.actionright{margin-left:auto}@media(max-width:880px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}#adminPanel .fields{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){main{padding:12px}.header-inner{padding:16px 12px}.panel{padding:14px}.nav-inner{padding:0 8px}.nav-inner button{padding:12px 11px}.header h1{font-size:20px}.header button{padding:7px}.fields{gap:9px}.stat{padding:10px}.stats strong{font-size:19px}}@media print{.header button,.topnav,button,details,#formPanel,#adminPanel,#loginDialog,.footer .help{display:none!important}body{background:white}main{padding:0}.scroll{max-height:none;overflow:visible}.panel{break-inside:avoid}}
 .wideDialog{max-width:min(94vw,800px);max-height:90vh;overflow:auto}.wideDialog .fields{grid-template-columns:repeat(3,minmax(0,1fr))}.rule-group{border:1px solid var(--line);margin:12px 0;padding:12px}.rule-group h3{margin:0 0 10px;color:var(--purple)}.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}.rule-item{display:grid;grid-template-columns:1fr 125px 38px;align-items:center;gap:7px;border-bottom:1px solid #eee;padding:7px 0}.rule-item label{font-size:13px}.rule-item input{width:100%;text-align:right}.rule-item small{font-size:11px;color:var(--muted)}@media(max-width:670px){.wideDialog .fields,.rule-grid{grid-template-columns:1fr}.rule-item{grid-template-columns:1fr 100px 30px}}@media print{dialog{display:none!important}}#growthPanel input[type=range]{padding:0;border:0}#pensionCommon{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#adminDraft textarea{min-height:100px}#ruleMapPreview:empty{display:none}#growthRefs button{font-size:12px} @media print{#growthPanel,#integratedBox,#pensionMount,#pensionImport{display:none!important}}
@@ -46,15 +46,85 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2ZlzR_oiiSD
 .title-home{padding:0!important;border:0!important;background:transparent!important;color:white!important;font:inherit!important;text-align:left}.title-home:hover{text-decoration:underline}
 .section-heading{margin:24px 0 16px;padding-top:18px;border-top:1px solid var(--line)}.section-actions{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}.mode-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 24px}.mode-choice button{min-height:48px}.fields{row-gap:18px;column-gap:16px}.fields label,.field{gap:6px}.fields input,.fields select,.api-row input,.api-row select{min-height:42px}button{min-height:40px}button.cellbtn,.pension-warning,.title-home{min-height:0}.needs-input{border:2px solid #bd4040!important}.needs-label{color:#a22b2b!important;font-weight:800!important}.admin-nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}.admin-nav button.active{background:var(--purple);color:white}.api-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto minmax(105px,auto);gap:12px;align-items:center;margin:14px 0}.api-row label{font-weight:700}.visible-option summary{padding:8px 12px;background:#f2edf6;border:1px solid var(--line)}.law-diff{margin:16px 0;border:1px solid var(--line);padding:12px}.law-diff summary{margin:0}.law-bad{color:#a33131}.law-good{color:#23724e}.api-row .success{font-weight:700}.profile-row{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--line)}.profile-row strong{flex:1}.section-actions button:last-child{margin-left:auto}
 @media(max-width:700px){.api-row{grid-template-columns:1fr 1fr}.api-row label{grid-column:1/-1}.api-row input,.api-row select{grid-column:1/-1}.admin-nav button{flex:1 1 42%}.mode-choice{gap:8px}.mode-choice button{padding:10px 5px}.fields{gap:14px}}
+/* v2.0 — compact responsive button layout; no change to table or calculation logic. */
+.header-inner>div:first-child{min-width:0;flex:1}
+.header-tools{position:relative;min-width:0;flex-shrink:0}
+.header-action-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.header-action-row button{min-height:36px;font-size:13px;padding:6px 11px}
+.connected-status{color:#d5ffe3;background:#20553d;border:1px solid #8ec4a3;padding:4px 8px;border-radius:4px;font-size:12px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.header-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:178px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px #251d3333;border-radius:4px;padding:5px}
+.header-menu button{display:block;width:100%;text-align:left;color:var(--ink);background:#fff;border:0;font-size:13px;padding:9px}
+.header-menu button:hover{background:#f3edf8}
+.form-actions20{display:grid;gap:12px;margin-bottom:0}
+.profile-actions20{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.profile-actions20 button{width:100%;margin:0!important}
+.form-actions20>#calculate{justify-self:end;min-width:145px;margin:0}
+.result-heading20 h2{margin:0}
+.result-heading20{row-gap:14px;margin-bottom:14px}
+.result-heading20>.result-actions20{display:flex;flex-wrap:nowrap;gap:8px}
+.result-actions20 button{white-space:nowrap}
+#myDialog .field{margin:10px 0}
+#profileDialog .bar{gap:8px}
+#adminPanel .bar{margin:14px 0;gap:10px}
+#adminPanel button,#adminPanel .api-row button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .header-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:14px 14px 12px}
+ .header h1{font-size:clamp(17px,4.5vw,23px);letter-spacing:-.55px}
+ .header .subtitle{font-size:11px;margin-top:2px}
+ .header-action-row{gap:6px}
+ .header-action-row button{font-size:12px;min-height:34px;padding:5px 9px}
+ .connected-status{margin-right:auto;font-size:11px;max-width:calc(100% - 130px)}
+ .header-menu{top:calc(100% + 5px)}
+ .panel{padding:14px;min-width:0}
+ .panel h2{font-size:19px;margin-bottom:12px}
+ .result-heading20 h2{margin:0}
+ button{font-size:13px;min-height:42px;padding:8px 10px;max-width:100%}
+ .title-home{font:inherit!important}.cellbtn{min-height:0;padding:2px 4px;font-size:inherit}.pension-warning{min-height:0;padding:0}
+ .nav-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;overflow:visible;padding:0 4px}
+ .nav-inner:has(#adminTab:not([hidden])){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .nav-inner button{font-size:12px;padding:9px 3px;white-space:normal;line-height:1.25;min-width:0;min-height:44px}
+ .bar{gap:8px}
+ .bar>div{min-width:0;gap:7px}
+ .bar>button,.bar>div>button{margin:0!important;min-width:0}
+ .bar>div:has(>button){max-width:100%}
+ .bar>div:has(>button):not(.result-actions20){row-gap:7px}
+ .bar>div:has(>button):not(:has(>select)):not(:has(>input)):not(.result-actions20){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));width:100%}
+ .bar:has(>button+button)>button{flex:1 1 110px;white-space:normal}
+ .mode-choice{margin:12px 0 18px;gap:8px}
+ .mode-choice button{font-size:14px;min-height:46px;padding:8px 4px}
+ .profile-actions20{gap:5px}
+ .profile-actions20 button{font-size:12px;line-height:1.3;padding:8px 3px;min-height:44px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+ .form-actions20>#calculate{width:100%;min-height:46px}
+ .result-heading20{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .result-heading20>.result-actions20{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;width:100%}
+ .result-actions20 button{min-width:0;min-height:42px;font-size:clamp(10px,2.95vw,13px);padding:6px 1px;letter-spacing:-.35px;white-space:nowrap;line-height:1.2;overflow:hidden}
+ .admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .admin-nav button{min-width:0;padding:8px 5px;font-size:12px;line-height:1.3}
+ .api-row{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .api-row button{width:100%;min-width:0;line-height:1.35}
+ .profile-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:9px 0}
+ .profile-row strong{grid-column:1/-1;overflow-wrap:anywhere}
+ dialog{padding:15px;max-height:90vh;overflow:auto}
+ dialog .bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+ dialog .bar>button{white-space:normal;min-height:44px;padding:7px 3px}
+ .growth-point{max-width:48%;overflow-wrap:anywhere}
+ #adminPanel .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fields input,.fields select{width:100%;font-size:14px}
+ .scroll{max-width:100%}
+ .stat{min-width:0}.stat strong{overflow-wrap:anywhere}
+}
+@media(max-width:360px){.panel{padding:10px}main{padding:8px}.result-actions20 button{font-size:10px;letter-spacing:-.4px}.profile-actions20 button{font-size:11px}.nav-inner button{font-size:11px}.api-row{grid-template-columns:minmax(0,1fr)}}
+@media print{.header-tools,.form-actions20,.result-actions20{display:none!important}}
+
 </style></head><body>
-<header class="header"><div class="header-inner"><div><h1><button id="reloadHome" class="title-home">나의 생애주기 연봉 계산기(v1.9)</button></h1><div class="subtitle">교원 · 지방공무원 · 퇴직연금 전망</div></div><div><button id="personalBtn" hidden>관리자 전용</button> <button id="adminBtn">관리자</button></div></div></header><div id="embedNotice" class="notice" style="max-width:1200px;margin:10px auto" hidden>학교 홈페이지 삽입 화면에서는 공개 계산만 이용할 수 있습니다. 개인 정보 저장·관리자·비공개 PIN은 <a id="embedOpen" target="_blank" rel="noopener">새 창에서 열기</a>로 이용하세요.</div>
+<header class="header"><div class="header-inner"><div><h1><button id="reloadHome" class="title-home">나의 생애주기 연봉 계산기(v2.0)</button></h1><div class="subtitle">교원 · 지방공무원 · 퇴직연금 전망</div></div><div class="header-tools"><div class="header-action-row"><span id="myMember" class="connected-status" role="status" hidden></span><button id="adminBtn" type="button" aria-controls="adminMenu" aria-expanded="false">관리자</button><button id="logoutBtn" type="button" hidden>로그아웃</button></div><div id="adminMenu" class="header-menu" hidden><button id="personalBtn" type="button" hidden>관리자 전용 계산기</button><button id="adminSettings20" type="button">관리자 설정</button></div></div></div></header><div id="embedNotice" class="notice" style="max-width:1200px;margin:10px auto" hidden>학교 홈페이지 삽입 화면에서는 공개 계산만 이용할 수 있습니다. 개인 정보 저장·관리자·비공개 PIN은 <a id="embedOpen" target="_blank" rel="noopener">새 창에서 열기</a>로 이용하세요.</div>
 <section id="accessGate" class="panel" style="max-width:480px;margin:32px auto" hidden><h2 id="gateTitle">서비스 연결 확인</h2><p class="help" id="gateStatus">연결 중…</p><div id="gateFields" hidden><label>접속 PIN<input id="gatePin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><button id="gateUnlock" class="primary">입장하기</button></div><button id="gateRetry">다시 연결</button></section>
 <section id="sharedView" class="panel" style="max-width:1200px;margin:24px auto" hidden><div class="bar"><h2>공유된 계산 결과</h2><div><button id="sharedLogin" hidden>자기 정보 불러오기</button> <a id="sharedHome">계산기 홈</a></div></div><div id="sharedOut"></div><p class="help">개인 참고용 예측입니다. 증명서 효력이 없습니다.</p></section>
 <div id="appShell" hidden>
 <nav class="topnav"><div class="nav-inner"><button data-tab="salary" class="active">급여 계산</button><button data-tab="compare">교사↔일반직 급여비교</button><button data-tab="pension">연금 전망</button><button data-tab="admin" id="adminTab" hidden>데이터 관리</button></div></nav>
 <main><div id="status" class="status" role="status" aria-live="polite">기준 데이터 불러오는 중…</div>
 <section id="salaryView">
-<div class="panel" id="formPanel"><div class="bar"><h2>조회 방식 선택</h2><div><button id="mySave">자기 정보 저장</button><button id="myLoad">자기 정보 불러오기</button><button id="myDelete">저장정보 삭제</button><button id="myLogout" hidden>자기정보 로그아웃</button></div></div><p id="myMember" class="help"></p><div class="mode-choice"><button id="salaryMode" class="primary" aria-pressed="true">급여만 조회하기</button><button id="integratedBtn" aria-pressed="false">연금까지 조회하기</button></div><h3 class="section-heading">기초정보</h3><div class="fields">
+<div class="panel" id="formPanel"><h2>조회 방식 선택</h2><div class="mode-choice"><button id="salaryMode" class="primary" aria-pressed="true">급여만 조회하기</button><button id="integratedBtn" aria-pressed="false">연금까지 조회하기</button></div><h3 class="section-heading">기초정보</h3><div class="fields">
 <label>공무원 유형<select id="kind"><option value="">선택</option><option value="teacher">교육공무원</option><option value="civil">지방 일반직</option></select></label>
 <label>계산 기준년도<select id="start"><option>2026</option></select></label>
 <label>생년월<input id="birth" type="month" required></label>
@@ -73,11 +143,11 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2ZlzR_oiiSD
 <label id="jobField" hidden>직렬<select id="job"><option value="">선택</option><option value="admin">일반행정</option><option value="library">사서</option><option value="tech">기술</option><option value="drive">운전</option></select></label>
 <label id="certField" hidden>기술 자격<select id="cert"><option value="">선택</option><option value="none">없음</option><option>기술사</option><option>기사</option><option>산업기사</option></select></label>
 </div><div class="checks"><label id="homeField"><input type="checkbox" id="home">담임</label><label id="headField"><input type="checkbox" id="head">보직</label></div><h3 class="section-heading">개인 관련 수당</h3><div class="checks"><label><input type="checkbox" id="overtime" checked>시간외근무수당 정액분 반영</label></div>
-<div class="fields"><label>가족수당<select id="familyMode"><option value="">선택</option><option value="yes">받고 있음</option><option value="no">해당 없음</option><option value="exclude">제외하고 검색</option></select></label><label>성과상여금<select id="bonusMode"><option value="">선택</option><option value="s">평균 S등급 예상</option><option value="a">평균 A등급 예상</option><option value="b">평균 B등급 예상</option><option value="custom">직접 입력</option><option value="none">제외하고 검색</option></select></label><label>연간 지급 예상액(원)<input id="customBonus" type="number" min="0" placeholder="선택 후 표시" readonly></label></div><p class="help">성과상여금은 차등지급률 50% 기준의 등록 예상액입니다. 초기 S·B는 A 대비 추정값이며 실제 금액이 다르면 직접 입력하세요.</p>
+<div class="fields"><label>가족수당<select id="familyMode"><option value="">선택</option><option value="yes">받고 있음</option><option value="no">해당 없음</option><option value="exclude">제외하고 검색</option></select></label><label>성과상여금<select id="bonusMode"><option value="">선택</option><option value="s">평균 S등급 예상</option><option value="a">평균 A등급 예상</option><option value="b">평균 B등급 예상</option><option value="custom">직접 입력</option><option value="none">제외하고 검색</option></select></label><label>연간 지급 예상액(원)<input id="customBonus" type="number" min="0" placeholder="선택 후 표시" readonly></label></div><p class="help">성과상여금은 차등지급률 50% 기준의 등록 예상액입니다. 초기 S·B는 A 대비 추정값이며 실제 금액이 다르면 직접 입력하세요. 선택한 기준년도 또는 직접 입력한 금액을 미래에도 적용합니다.</p>
 <div id="familyFields" hidden class="fields"><label>배우자 수당<select id="spouseChoice"><option value="no">무</option><option value="yes">유</option></select></label><label>부양가족 중 자녀 수<input id="kids" type="number" min="0" max="20" value="0"></label><label>기타 부양가족 수 (배우자·자녀 제외)<input id="family" type="number" min="0" max="4" value="0"></label></div><input id="spouse" type="checkbox" hidden><p class="help" id="familyHint" hidden>본인이 실제 지급받는 대상만 입력하세요. 맞벌이 공무원 등 중복 수령 대상은 제외합니다.</p>
 
-<div id="integratedBox" hidden><h3 class="section-heading">연금정보</h3><div id="integratedMount"></div></div><div class="bar section-actions"><div id="profileActions" hidden><button id="saveInputs">관리자 기초정보 저장</button><button id="importInputs">관리자 기초정보 불러오기</button></div><button class="primary actionright" id="calculate">조회하기</button><button id="integratedRun" hidden>조회하기</button></div></div>
-<div id="salaryResults" hidden><div class="panel"><div class="bar"><h2 id="salaryTitle">예상 급여</h2><div><button id="settingsBtn">상세 설정</button><button id="shareBtn">공유하기</button><button id="exportBtn">엑셀 다운로드</button><button id="printBtn">인쇄</button></div></div><p id="conditionSummary" class="help"></p><div class="stats" id="stats"></div><div class="rule-group" id="growthPanel"><div class="bar"><h3>보수 인상률 반영하기</h3><strong id="growthNumber">0.0%</strong></div><p id="growthHelp" class="help">현재 0% 인상 기준으로 계산되었습니다.</p><div class="growth-track"><input id="growthSlider" aria-label="연평균 보수 인상률" type="range" min="0" max="7" step=".1" value="0"><div id="growthRefs"></div></div><div class="growth-scale"><span>0%</span><span>7%</span></div><div class="bar"><span class="help">기준점 클릭 시 해당 인상률 적용 (0.1% 단위)</span><button id="growthReset">0% 복원</button></div><div id="growthCompare" class="help"></div></div><div class="rule-group" id="inflationPanel"><div class="bar"><h3>물가상승률 반영하기</h3><strong id="inflationNumber">0.0%</strong></div><p class="help">미래 세전 연봉을 기준년도의 구매력으로 환산합니다. 물가는 실제 지급액을 바꾸지 않습니다.</p><div class="growth-track"><input id="inflationSlider" type="range" min="0" max="7" step=".1" value="0" aria-label="연평균 물가상승률"><div id="cpiRefs"><span class="growth-pin" id="cpiPin" style="--pin:#23724e" hidden></span><button class="growth-point right" style="--pin:#23724e;top:42px" id="cpiRef" hidden></button></div></div><div class="growth-scale"><span>0%</span><span>7%</span></div><div class="bar"><span class="help">기준점 클릭 시 적용</span><button id="inflationReset">0% 복원</button></div></div><div id="valueStats" class="stats"></div><p class="help">기준년도 연봉: 선택 연도의 봉급·수당을 고정한 값(호봉·승진 등은 반영) / 미래 예상 연봉: 등록된 공식 자료 우선 및 미래 보수 인상 / 실질 연봉: 기준년도 구매력 환산</p><div id="integratedSummary"></div><div class="bar"><h3>연도별 예상 급여</h3><button id="annualCompact">스크롤바 없이 작게 보기</button></div><div class="scroll" id="annual"></div></div>
+<div id="integratedBox" hidden><h3 class="section-heading">연금정보</h3><div id="integratedMount"></div></div><div class="section-actions form-actions20"><div id="memberActions20" class="profile-actions20"><button id="mySave">자기 정보 저장</button><button id="myLoad">자기 정보 불러오기</button><button id="myDelete" class="danger">자기 정보 삭제</button></div><div id="profileActions" class="profile-actions20" hidden><button id="saveInputs">관리자 정보 저장</button><button id="importInputs">관리자 정보 불러오기</button><button id="deleteInputs20" class="danger">관리자 정보 삭제</button></div><button class="primary" id="calculate">조회하기</button><button id="integratedRun" hidden>조회하기</button></div></div>
+<div id="salaryResults" hidden><div class="panel"><div class="bar result-heading20"><h2 id="salaryTitle">예상 급여</h2><div class="result-actions20"><button id="settingsBtn">상세 설정</button><button id="shareBtn">공유하기</button><button id="exportBtn">엑셀 다운로드</button><button id="printBtn">인쇄</button></div></div><p id="conditionSummary" class="help"></p><div class="stats" id="stats"></div><div class="rule-group" id="growthPanel"><div class="bar"><h3>보수 인상률 반영하기</h3><strong id="growthNumber">0.0%</strong></div><p id="growthHelp" class="help">현재 0% 인상 기준으로 계산되었습니다.</p><div class="growth-track"><input id="growthSlider" aria-label="연평균 보수 인상률" type="range" min="0" max="7" step=".1" value="0"><div id="growthRefs"></div></div><div class="growth-scale"><span>0%</span><span>7%</span></div><div class="bar"><span class="help">기준점 클릭 시 해당 인상률 적용 (0.1% 단위)</span><button id="growthReset">0% 복원</button></div><div id="growthCompare" class="help"></div></div><div class="rule-group" id="inflationPanel"><div class="bar"><h3>물가상승률 반영하기</h3><strong id="inflationNumber">0.0%</strong></div><p class="help">미래 세전 연봉을 기준년도의 구매력으로 환산합니다. 물가는 실제 지급액을 바꾸지 않습니다.</p><div class="growth-track"><input id="inflationSlider" type="range" min="0" max="7" step=".1" value="0" aria-label="연평균 물가상승률"><div id="cpiRefs"><span class="growth-pin" id="cpiPin" style="--pin:#23724e" hidden></span><button class="growth-point right" style="--pin:#23724e;top:42px" id="cpiRef" hidden></button></div></div><div class="growth-scale"><span>0%</span><span>7%</span></div><div class="bar"><span class="help">기준점 클릭 시 적용</span><button id="inflationReset">0% 복원</button></div></div><div id="valueStats" class="stats"></div><p class="help">기준년도 연봉: 선택 연도의 봉급·수당을 고정한 값(호봉·승진 등은 반영) / 미래 예상 연봉: 등록된 공식 자료 우선 및 미래 보수 인상 / 실질 연봉: 기준년도 구매력 환산</p><div id="integratedSummary"></div><div class="bar"><h3>연도별 예상 급여</h3><button id="annualCompact">스크롤바 없이 작게 보기</button></div><div class="scroll" id="annual"></div></div>
 <div class="panel"><div class="bar"><h2>월별 급여 상세</h2><div><label for="detailYear">연도</label><select id="detailYear"></select><button id="monthlyCompact">스크롤바 없이 작게 보기</button><button id="resetOverrides">보정 초기화</button><button id="newAllowance">추가수당</button></div></div><p class="help">금액 셀을 클릭하여 자동 산출값을 대체할 수 있습니다. 보정은 실제 지급기간 안에서만 적용됩니다. 노란색은 수정값입니다.</p><div class="scroll" id="monthly"></div></div></div></section>
 <section id="compareView" hidden><div class="panel"><div class="bar"><h2>교사↔일반직 급여비교</h2><button id="compareImport">급여 계산정보 불러오기</button></div><h3>나는?</h3><div class="fields">
 <label>공무원 유형<select id="cKind"><option value="">선택</option><option value="teacher">교육공무원</option><option value="civil">지방 일반직</option></select></label>
@@ -89,11 +159,11 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2ZlzR_oiiSD
 <label id="cQualField">1정 자격<select id="cQual"><option value="">선택</option><option value="none">미취득</option><option value="done">기취득</option><option value="future">취득 예정</option></select></label><label id="cQualDateField" hidden>1정 예정월<input id="cQualDate" type="month"></label>
 <label>인정 근무연수 (자동)<input id="cService" readonly></label><label>본인 정년퇴직월 (자동)<input id="cRetire" readonly></label>
 </div><p id="cImportedHint" class="help">직접 입력하거나 앞서 계산한 본인 정보를 불러오세요.</p><h3>비교군은?</h3><div class="compare-summary" id="cOther">지방 일반직 공무원 · 9급 1호봉 임용 가정</div>
-<div class="fields"><label>일반직 승진 예측<select id="comparePromotion"></select></label></div><p class="help">선택한 기준연도의 봉급표와 수당을 정년까지 고정 적용합니다. 보수 인상률·물가상승률은 반영하지 않습니다. 호봉·승진·근속가봉 및 인정 근무연수에 따른 변화만 반영합니다.</p><p class="help">동일 인정근무기간 기준으로 상대 직급·호봉·재직연차를 산출합니다. 교육공무원 비교군은 사범대 9호봉 임용 후 3년 근무, 다음 달 1정 가산을 가정합니다. 일반직 본인의 실제 직급·호봉은 유지하고 해당 직급 재직기간은 표준 승진 경력에서 추정합니다. 승진은 보장되지 않습니다.</p><p class="notice">성과상여금·가족수당·담임·보직·직렬·자격·학교특수·개인 초과근무수당은 양쪽 기본 비교에서 제외합니다. 표준 수당만 비교하고, 필요한 수당은 월별 상세에서 보정하세요. 성과상여금은 항상 제외합니다. 기초정보나 승진 기준을 바꾸면 이전 비교 보정은 초기화됩니다.</p><div class="bar"><button id="compareRun" class="primary">비교 계산</button><div><button id="compareExport" hidden>엑셀 다운로드</button><button id="comparePrint" hidden>인쇄</button><button id="compareShare" hidden>공유하기</button></div></div><div id="compareOut"></div><div id="compDetail" hidden><div class="bar"><h3>월별 급여 상세 및 보정</h3><div><select id="compSide"><option value="a">본인</option><option value="b">비교군</option></select><select id="compDetailYear"></select><button id="compCompact">스크롤바 없이 작게 보기</button><button id="compExtra">추가수당</button><button id="compReset">선택 직군 보정 초기화</button></div></div><p class="help">금액을 누르면 수정할 수 있습니다. 0원 수당을 여러 달 적용하려면 기간 직접 지정을 선택하세요. 성과상여금은 비교에서 제외됩니다.</p><div class="scroll" id="compMonthly"></div></div></div></section>
+<div class="fields"><label>일반직 승진 예측<select id="comparePromotion"></select></label></div><p class="help">선택한 기준연도의 봉급표와 수당을 정년까지 고정 적용합니다. 보수 인상률·물가상승률은 반영하지 않습니다. 호봉·승진·근속가봉 및 인정 근무연수에 따른 변화만 반영합니다.</p><p class="help">동일 인정근무기간 기준으로 상대 직급·호봉·재직연차를 산출합니다. 교육공무원 비교군은 사범대 9호봉 임용 후 3년 근무, 다음 달 1정 가산을 가정합니다. 일반직 본인의 실제 직급·호봉은 유지하고 해당 직급 재직기간은 표준 승진 경력에서 추정합니다. 승진은 보장되지 않습니다.</p><p class="notice">성과상여금·가족수당·담임·보직·직렬·자격·학교특수·개인 초과근무수당은 양쪽 기본 비교에서 제외합니다. 표준 수당만 비교하고, 필요한 수당은 월별 상세에서 보정하세요. 성과상여금은 항상 제외합니다. 기초정보나 승진 기준을 바꾸면 이전 비교 보정은 초기화됩니다.</p><div class="bar result-heading20"><button id="compareRun" class="primary">비교 계산</button><div class="result-actions20"><button id="compareExport" hidden>엑셀 다운로드</button><button id="comparePrint" hidden>인쇄</button><button id="compareShare" hidden>공유하기</button></div></div><div id="compareOut"></div><div id="compDetail" hidden><div class="bar"><h3>월별 급여 상세 및 보정</h3><div><select id="compSide"><option value="a">본인</option><option value="b">비교군</option></select><select id="compDetailYear"></select><button id="compCompact">스크롤바 없이 작게 보기</button><button id="compExtra">추가수당</button><button id="compReset">선택 직군 보정 초기화</button></div></div><p class="help">금액을 누르면 수정할 수 있습니다. 0원 수당을 여러 달 적용하려면 기간 직접 지정을 선택하세요. 성과상여금은 비교에서 제외됩니다.</p><div class="scroll" id="compMonthly"></div></div></div></section>
 <section id="pensionView" hidden><div class="panel"><div class="bar"><h2>퇴직 후 예상 연금</h2><button id="pensionImport">급여 기초정보 가져오기</button></div><div class="fields">
 <label>공무원 유형<select id="pKind"><option value="">선택</option><option value="teacher">교육공무원</option><option value="civil">지방 일반직</option></select></label><label>계산 기준년도<select id="pStart"><option>2026</option></select></label><label>생년월<input id="pBirth" type="month"></label><label>최초 임용일<input id="pHire" type="date"></label><label>기준년도 1월 1일자 호봉<input id="pStep" type="number" min="1" max="50" placeholder="입력"></label><label id="pGradeField" hidden>현재 직급<select id="pGrade"><option value="">선택</option><option>9</option><option>8</option><option>7</option><option>6</option><option>5</option></select></label><label>정기승급월<select id="pRaise"></select></label><label id="pOriginField">기산호봉<select id="pOrigin"><option value="">선택</option><option value="6">2년제</option><option value="7">3년제</option><option value="8">4년제</option><option value="9">사범대</option><option value="10">사범대+특수</option></select></label><label id="pQualField">1정 자격<select id="pQual"><option value="">선택</option><option value="done">기취득</option><option value="none">미취득</option><option value="future">취득 예정</option></select></label><label id="pQualDateField" hidden>1정 예정월<input id="pQualDate" type="month"></label><label id="pTenureField" hidden>현재 직급 재직연차<input id="pTenure" type="number" min="1" max="36" value="1"></label><label id="pPromotionField" hidden>승진 예측<select id="pPromotion"></select></label><label>보수 인상률(%)<input id="pGrowth" type="number" min="0" max="7" step=".1" value="0"></label>
-</div><div id="pensionMount"><div id="pensionCommon"><p class="notice">나이스 → 급여 → 나의연금정보 → 연금월액 또는 <a href="https://www.geps.or.kr/" target="_blank" rel="noopener">공무원연금공단</a>에서 현재까지 형성된 예상 월연금을 확인하세요. 정년까지의 미래액은 입력하지 않습니다.</p><div class="fields"><label>현재 연금액 기준월<input id="pensionAsOf" type="month"></label><label>현재까지 형성된 월 연금(원)<input id="pensionBase" type="number" min="0" placeholder="나이스 연금월액"></label><label>기준소득월액 산정<select id="incomeMode"><option value="auto">급여를 바탕으로 자동 추정</option><option value="contrib">월 일반기여금 입력</option><option value="direct">공단 기준소득월액 직접 입력</option></select></label><label id="contribField" hidden>월 일반기여금(원)<input id="contribution" type="number" min="0"></label><label id="incomeField" hidden>공단 기준소득월액(원)<input id="pensionIncome" type="number" min="0"></label><label>예상 퇴직월<input id="pensionRetire" readonly></label><label>남은 근무기간<input id="pensionRemaining" readonly></label></div><div class="bar"><button id="retireEdit">퇴직일 수정하기</button><button id="retireReset" hidden>자동 산출값 복원</button></div><div class="fields" id="retireFields" hidden><label>퇴직 연도<input id="retireYear" type="number" min="2026" max="2100"></label><label>퇴직 월<select id="retireMonth"></select></label></div><p class="help" id="pensionPeriodHint"></p><details class="visible-option"><summary>연금 기준월 및 상세 보정 (선택)</summary><div class="fields"><label>현재까지 인정 재직년수<input id="pensionYears" type="number" min="0" max="36" placeholder="임용일에서 추정"></label><label>인정 잔여 개월<input id="pensionMonths" type="number" min="0" max="11" placeholder="자동"></label><label>과거 평균기준소득월액(선택)<input id="pensionAverage" type="number" min="0" placeholder="미입력 시 현재액 근사"></label><label>연금 인정 상한 (년)<select id="pensionCap"><option>36</option><option>35</option><option>34</option><option>33</option></select></label><label>조기수령<select id="early"><option value="0">정상</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>미래 환산 가정률 (%)<input id="pensionReval" type="number" min="0" max="20" step=".01" value="0"></label></div><p class="help" id="pensionRevalHint">실제 연금 재평가율이 아닌 모의 가정입니다. 연금 재직기간이 다를 때만 보정하세요.</p></details><input id="futureYears" hidden><input id="futureMonths" hidden></div></div><div class="bar"><button id="pensionRun" class="primary">연금 전망 계산</button><div><button id="pensionExport" hidden>엑셀 다운로드</button><button id="pensionPrint" hidden>인쇄</button><button id="pensionShare" hidden>공유하기</button></div></div><div id="pensionOut"></div></div></section>
-<section id="adminView" hidden><div id="adminPanel" class="panel"><div class="bar"><h2>관리자 모드</h2><button id="logoutBtn">로그아웃</button></div><div class="admin-nav" role="tablist"><button data-admin-cat="op" class="active">홈페이지 기본 설정</button><button data-admin-cat="profiles">관리자 기초정보</button><button data-admin-cat="law">법령 연동하기</button><button data-admin-cat="data">입력된 보수 및 수당 확인하기</button></div><div data-admin-section="op"><h3>홈페이지 기본 설정</h3><div class="fields"><label>접속 공개 범위<select id="opMode"><option value="public">공개</option><option value="private">비공개 (접속 PIN 필요)</option></select></label><label>새 접속 PIN (4자리)<input id="opPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="비우면 기존 PIN 유지"></label><label>교사↔일반직 급여비교<select id="opCompare"><option value="all">모두에게 표시</option><option value="member">자기 정보를 불러온 사람만</option><option value="hidden">숨기기 (관리자만)</option></select></label></div><div class="bar section-actions"><span id="opStatus" class="help" role="status"></span><button id="opSave" class="primary">설정 저장</button></div></div><div data-admin-section="profiles" hidden><h3>관리자 기초정보</h3><div class="bar"><div><button id="profileEdit">기초정보 입력 화면으로</button><button id="profileLoad">기초정보 불러오기</button><button id="profileSave">기초정보 저장</button></div></div><div id="profileOverview"></div></div><section data-admin-section="law" id="lawPanel" hidden><h3>법령 개정사항 자동 확인</h3>
+</div><div id="pensionMount"><div id="pensionCommon"><p class="notice">나이스 → 급여 → 나의연금정보 → 연금월액 또는 <a href="https://www.geps.or.kr/" target="_blank" rel="noopener">공무원연금공단</a>에서 현재까지 형성된 예상 월연금을 확인하세요. 정년까지의 미래액은 입력하지 않습니다.</p><div class="fields"><label>현재 연금액 기준월<input id="pensionAsOf" type="month"></label><label>현재까지 형성된 월 연금(원)<input id="pensionBase" type="number" min="0" placeholder="나이스 연금월액"></label><label>기준소득월액 산정<select id="incomeMode"><option value="auto">급여를 바탕으로 자동 추정</option><option value="contrib">월 일반기여금 입력</option><option value="direct">공단 기준소득월액 직접 입력</option></select></label><label id="contribField" hidden>월 일반기여금(원)<input id="contribution" type="number" min="0"></label><label id="incomeField" hidden>공단 기준소득월액(원)<input id="pensionIncome" type="number" min="0"></label><label>예상 퇴직월<input id="pensionRetire" readonly></label><label>남은 근무기간<input id="pensionRemaining" readonly></label></div><div class="bar"><button id="retireEdit">퇴직일 수정하기</button><button id="retireReset" hidden>자동 산출값 복원</button></div><div class="fields" id="retireFields" hidden><label>퇴직 연도<input id="retireYear" type="number" min="2026" max="2100"></label><label>퇴직 월<select id="retireMonth"></select></label></div><p class="help" id="pensionPeriodHint"></p><details class="visible-option"><summary>연금 기준월 및 상세 보정 (선택)</summary><div class="fields"><label>현재까지 인정 재직년수<input id="pensionYears" type="number" min="0" max="36" placeholder="임용일에서 추정"></label><label>인정 잔여 개월<input id="pensionMonths" type="number" min="0" max="11" placeholder="자동"></label><label>과거 평균기준소득월액(선택)<input id="pensionAverage" type="number" min="0" placeholder="미입력 시 현재액 근사"></label><label>연금 인정 상한 (년)<select id="pensionCap"><option>36</option><option>35</option><option>34</option><option>33</option></select></label><label>조기수령<select id="early"><option value="0">정상</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>미래 환산 가정률 (%)<input id="pensionReval" type="number" min="0" max="20" step=".01" value="0"></label></div><p class="help" id="pensionRevalHint">실제 연금 재평가율이 아닌 모의 가정입니다. 연금 재직기간이 다를 때만 보정하세요.</p></details><input id="futureYears" hidden><input id="futureMonths" hidden></div></div><div class="bar result-heading20"><button id="pensionRun" class="primary">연금 전망 계산</button><div class="result-actions20"><button id="pensionExport" hidden>엑셀 다운로드</button><button id="pensionPrint" hidden>인쇄</button><button id="pensionShare" hidden>공유하기</button></div></div><div id="pensionOut"></div></div></section>
+<section id="adminView" hidden><div id="adminPanel" class="panel"><h2>관리자 모드</h2><div class="admin-nav" role="tablist"><button data-admin-cat="op" class="active">홈페이지 기본 설정</button><button data-admin-cat="profiles">관리자 기초정보</button><button data-admin-cat="law">법령 연동하기</button><button data-admin-cat="data">입력된 보수 및 수당 확인하기</button></div><div data-admin-section="op"><h3>홈페이지 기본 설정</h3><div class="fields"><label>접속 공개 범위<select id="opMode"><option value="public">공개</option><option value="private">비공개 (접속 PIN 필요)</option></select></label><label>새 접속 PIN (4자리)<input id="opPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="비우면 기존 PIN 유지"></label><label>교사↔일반직 급여비교<select id="opCompare"><option value="all">모두에게 표시</option><option value="member">자기 정보를 불러온 사람만</option><option value="hidden">숨기기 (관리자만)</option></select></label></div><div class="bar section-actions"><span id="opStatus" class="help" role="status"></span><button id="opSave" class="primary">설정 저장</button></div></div><div data-admin-section="profiles" hidden><h3>관리자 기초정보</h3><div class="bar"><div><button id="profileEdit">기초정보 입력 화면으로</button><button id="profileLoad">기초정보 불러오기</button><button id="profileSave">기초정보 저장</button></div></div><div id="profileOverview"></div></div><section data-admin-section="law" id="lawPanel" hidden><h3>법령 개정사항 자동 확인</h3>
 <p class="help">법제처 원문에서 시행 중인 버전과 공포된 시행 예정 버전을 조회합니다. 지정된 급여 조문과 별표만 직접 비교합니다. 변경·미확인 원문에서 필요한 자료만 별도 AI 분석합니다. 원문 누락, 연중 변경 또는 불일치 항목은 별도 검토합니다. 입법예고 및 미공포 개정안은 별도 확인 대상입니다.</p>
 <div id="lawSecrets">
 <div class="api-row"><label for="lawOC">법제처 API (OC)</label><input id="lawOC" type="password" autocomplete="off" placeholder="빈 칸은 기존 값 유지"><button id="lawTestOC">저장 및 연결 확인</button><span id="lawOCState" role="status"></span></div>
@@ -168,15 +238,15 @@ async function rpc(name,...args){
 function embedUI17(){
  $('embedNotice').hidden=!embedded17;$('embedOpen').href=window.location.href;
  if(!embedded17)return;
- for(const id of ['adminBtn','personalBtn','mySave','myLoad','myDelete','myLogout','shareBtn','compareShare','pensionShare','revokeOpen','sharedLogin'])$(id).hidden=true;
+ for(const id of ['adminBtn','personalBtn','adminMenu','memberActions20','profileActions','logoutBtn','myMember','shareBtn','compareShare','pensionShare','revokeOpen','sharedLogin'])$(id).hidden=true;
 }
 
 function canCompare(){return !!state.token||opConfig.compare==='all'||(opConfig.compare==='member'&&opConfig.member);}
 function applyOperating(c){
- opConfig=c;document.querySelector('[data-tab="compare"]').hidden=!canCompare();
+ opConfig=c;paintSession20(c);document.querySelector('[data-tab="compare"]').hidden=!canCompare();
  if(!canCompare()){clearCompareOutput();if(!$('compareView').hidden)showTab('salary');}
  $('opMode').value=c.mode;$('opCompare').value=c.compare;$('opPin').closest('label')?.toggleAttribute('hidden',c.mode!=='private');
- $('myLogout').hidden=!state.userToken;$('myMember').textContent=state.userToken?'자기정보 불러오기 완료':'';
+
  $('sharedLogin').hidden=c.compare!=='member'||c.member||!!state.token;embedUI17();
 }
 function showAccess(locked,message){
@@ -222,16 +292,15 @@ async function doPersonal(){
  try{
   const [email,pin]=credentialsV16();
   if(personalMode==='save'){const r=await rpc('saveMyProfile',email,pin,profile(),$('myOtp').value.trim());if(r.needsCode){$('myOtpBox').hidden=false;$('myStatus').textContent='최초 저장 시 이메일 확인이 필요합니다. 인증번호 발송을 누르세요.';return;}$('myStatus').textContent='저장 완료. 비교 권한이 필요한 경우 자기 정보를 불러오세요.';return;}
-  if(personalMode==='load'){const r=await rpc('loadMyProfile',email,pin);state.userToken=r.token;if(!shareKeyV16){applyProfile(r.profile);showTab('salary');}closePersonal();await bootV16();msg('자기 정보 불러오기 완료');return;}
-  if(!confirm('저장한 자기 정보를 삭제할까요?'))return;await rpc('deleteMyProfile',email,pin);state.userToken=null;resetMine();closePersonal();await bootV16();msg('자기 정보 삭제 완료');
+  if(personalMode==='load'){const r=await rpc('loadMyProfile',email,pin);state.userToken=r.token;state.memberName20=email.trim().toLowerCase().split('@')[0];if(!shareKeyV16){applyProfile(r.profile);showTab('salary');}closePersonal();await bootV16();msg('자기 정보 불러오기 완료');return;}
+  if(!confirm('저장한 자기 정보를 삭제할까요?'))return;await rpc('deleteMyProfile',email,pin);state.userToken=null;state.memberName20='';resetMine();closePersonal();await bootV16();msg('자기 정보 삭제 완료');
  }catch(e){$('myStatus').textContent=e.message;}
 }
-async function logoutMineV16(){await rpc('logoutMine');state.userToken=null;resetMine();await bootV16();showTab('salary');msg('자기 정보 로그아웃 완료');}
 function bindV16(){
  $('gateUnlock').onclick=guard(unlockV16);$('gateRetry').onclick=()=>bootV16().catch(bootError);$('gatePin').onkeydown=e=>{if(e.key==='Enter')$('gateUnlock').click();};
  $('opSave').onclick=guard(saveOperating);
  for(const [id,mode] of [['mySave','save'],['myLoad','load'],['myDelete','delete'],['sharedLogin','load']])$(id).onclick=()=>openPersonal(mode);
- $('myClose').onclick=closePersonal;$('myDialog').addEventListener('close',()=>{$('myEmail').value='';$('myPin').value='';$('myOtp').value='';});$('myConfirm').onclick=guard(doPersonal);$('mySendCode').onclick=guard(requestCodeV16);$('myLogout').onclick=guard(logoutMineV16);
+ $('myClose').onclick=closePersonal;$('myDialog').addEventListener('close',()=>{$('myEmail').value='';$('myPin').value='';$('myOtp').value='';});$('myConfirm').onclick=guard(doPersonal);$('mySendCode').onclick=guard(requestCodeV16);
  $('sharedHome').href=window.location.pathname;
 }
 
@@ -464,25 +533,26 @@ async function login(){
 function profileMessage(t,error=false){$('profileStatus').textContent=t;$('profileStatus').classList.toggle('error',error);}
 async function openProfiles(mode){
   if(!state.token)throw Error('관리자 로그인 후 이용하세요.');
-  profileMode=mode;$('profileTitle').textContent=mode==='save'?'관리자 기초정보 저장':'관리자 기초정보 불러오기';
-  $('profileHelp').textContent=mode==='save'?'현재 입력된 기초정보, 상세 설정 및 보정값을 저장합니다. 새 이름으로 추가하거나 기존 정보를 선택하여 갱신하세요.':'저장된 사람을 선택하면 급여 입력 화면에 자동 반영됩니다.';
-  $('profileNameField').hidden=mode!=='save';$('profileName').value='';$('profileConfirm').textContent=mode==='save'?'저장':'불러오기';$('profileConfirm').disabled=true;$('profileDelete').hidden=true;$('profileList').innerHTML='';profileMessage('저장 목록 조회 중…');$('profileDialog').showModal();
+  profileMode=mode;$('profileTitle').textContent={save:'관리자 정보 저장',load:'관리자 정보 불러오기',delete:'관리자 정보 삭제'}[mode];
+  $('profileHelp').textContent=mode==='save'?'현재 입력된 기초정보, 상세 설정 및 보정값을 저장합니다. 새 이름으로 추가하거나 기존 정보를 선택하여 갱신하세요.':mode==='delete'?'삭제할 저장 정보를 선택하세요. 현재 입력 내용과 다른 사람의 저장 정보는 변경하지 않습니다.':'저장된 사람을 선택하면 급여 입력 화면에 자동 반영됩니다.';
+  $('profileNameField').hidden=mode!=='save';$('profileName').value='';$('profileConfirm').textContent={save:'저장',load:'불러오기',delete:'삭제하기'}[mode];$('profileConfirm').classList.toggle('danger',mode==='delete');$('profileConfirm').disabled=true;$('profileDelete').hidden=true;$('profileList').innerHTML='';profileMessage('저장 목록 조회 중…');$('profileDialog').showModal();
   try{profileRecords=await rpc('listProfiles',state.token);renderProfileList();}catch(e){profileMessage(e.message,true);$('profileConfirm').disabled=true;}
 }
 function renderProfileList(selected=''){
   const list=$('profileList');list.innerHTML=(profileMode==='save'?'<option value="">새 사람 추가</option>':'<option value="">선택하세요</option>')+profileRecords.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
-  if(selected)list.value=selected;syncProfileChoice();profileMessage(profileRecords.length?profileRecords.length+'명의 기초정보가 저장되어 있습니다.':'저장된 기초정보가 없습니다. 급여 계산 화면에 입력한 뒤 관리자 기초정보 저장을 누르세요.');
+  if(selected)list.value=selected;syncProfileChoice();profileMessage(profileRecords.length?profileRecords.length+'명의 기초정보가 저장되어 있습니다.':'저장된 기초정보가 없습니다. 급여 계산 화면에 입력한 뒤 관리자 정보 저장을 누르세요.');
 }
 function syncProfileChoice(){
   const rec=profileRecords.find(r=>r.id===val('profileList'));if(profileMode==='save')$('profileName').value=rec?.name||'';
-  $('profileConfirm').disabled=profileMode==='load'&&!rec;$('profileDelete').hidden=!rec||profileMode==='save';
+  $('profileConfirm').disabled=profileMode!=='save'&&!rec;$('profileDelete').hidden=!rec||profileMode!=='load';
 }
 async function confirmProfile(){
   const id=val('profileList'),btn=$('profileConfirm');btn.disabled=true;
   try{
+    if(profileMode==='delete'){await deleteProfile();return;}
     if(profileMode==='save'){const name=val('profileName').trim();if(!name)throw Error('저장 이름을 입력하세요.');validateV13(getInputs());await rpc('saveNamedProfile',state.token,id,name,profile());$('profileDialog').close();msg(name+' 기초정보 저장 완료');}
     else{if(!id)throw Error('저장된 기초정보를 선택하세요.');const p=await rpc('loadNamedProfile',state.token,id);if(!p)throw Error('저장된 정보가 없습니다.');applyProfile(p);$('profileDialog').close();showTab('salary');msg('기초정보를 불러왔습니다. 조회 버튼을 눌러 계산하세요.');}
-  }catch(e){profileMessage(e.message,true);}finally{btn.disabled=false;}
+  }catch(e){profileMessage(e.message,true);}finally{btn.disabled=profileMode!=='save'&&!val('profileList');}
 }
 async function deleteProfile(){
   const id=val('profileList'),rec=profileRecords.find(r=>r.id===id);if(!rec||!confirm(rec.name+' 기초정보를 삭제하시겠습니까?'))return;
@@ -496,7 +566,7 @@ async function applySettings(){
   catch(e){state.detailApplied=previous;$('settingsError').textContent=e.message;}
   finally{b.disabled=false;}
 }
-async function logout(){try{await rpc('logoutAdmin',state.token);}finally{state.token=null;state.adminData=null;state.preview=null;state.overrides=[];state.compareOverrides=[];state.result=null;clearDerived();$('personalBtn').hidden=true;$('adminTab').hidden=true;$('profileActions').hidden=true;state.detailApplied=false;profileRecords=[];$('profileList').innerHTML='';$('salaryResults').hidden=true;$('loginId').value='';$('loginPw').value='';$('pasteData').value='';$('adminPreview').innerHTML='';$('saveAdminData').disabled=true;$('birth').value='';$('hire').value='';$('pensionBase').value='';$('pensionIncome').value='';$('futureYears').value='';$('futureMonths').value='';$('step').value='19';$('pensionYears').value='';$('pensionMonths').value='0';$('customBonus').value='0';$('qualDate').value='';$('promotions').value='';$('kids').value='0';$('family').value='0';$('spouse').checked=false;$('home').checked=false;$('head').checked=false;if(initialInputs)setInputs(initialInputs);for(const id of ['stats','annual','monthly','chart','compareOut','pensionOut'])$(id).innerHTML='';showTab('salary');msg('로그아웃 완료 · 개인 계산 화면 초기화');await bootV16().catch(bootError);}}
+async function logout(){return logout20();}
 function parseTeacher(s){s=s.replace(/&#x20;|&nbsp;|<br\s*\/?\s*>/gi,' ');const nums=s.match(/\d[\d,]*/g)||[],out=[];for(let i=0;i<nums.length-1;i++){let a=Number(nums[i].replaceAll(',','')),b=Number(nums[i+1].replaceAll(',',''));if(a>=1&&a<=40&&Number.isInteger(a)&&b>=100000){out.push([a,b]);i++;}}out.sort((a,b)=>a[0]-b[0]);if(out.length!==40||out.some((r,i)=>r[0]!==i+1))throw Error('1~40호봉이 모두 한 번씩 들어 있는지 확인하세요.');return out;}
 function parseCivil(s){
   const out=[];for(let line of s.split(/\r?\n/)){if(!line.trim())continue;let cells=line.includes('|')?line.trim().replace(/^\||\|$/g,'').split('|'):line.includes('\t')?line.split('\t'):line.trim().split(/\s+/);cells=cells.map(x=>x.replace(/&#x20;|&nbsp;|<br\s*\/?\s*>/gi,'').trim());if(!/^\d+$/.test(cells[0]))continue;if(cells.length===11&&cells[1]==='')cells.splice(1,1);if(cells.length===10)cells=[cells[0],...cells.slice(-5)];if(cells.length!==6)throw Error('일반직 '+cells[0]+'호봉 열 개수 오류: 탭/파이프 구분으로 복사하세요.');const row=cells.map((v,i)=>{if(i>0&&!v)return 0;if(!/^\d[\d,]*$/.test(v))throw Error('숫자가 아닌 봉급액: '+v);return Number(v.replaceAll(',',''));});out.push(row);}
@@ -543,7 +613,7 @@ function initLegacy(){
   $('saveInputs').onclick=guard(()=>openProfiles('save'));$('importInputs').onclick=guard(()=>openProfiles('load'));
   $('profileList').onchange=syncProfileChoice;$('profileCancel').onclick=()=>$('profileDialog').close();$('profileConfirm').onclick=confirmProfile;$('profileDelete').onclick=deleteProfile;
   $('adminBtn').onclick=()=>{if(state.token)showTab('admin');else{$('loginError').textContent='';$('loginDialog').showModal();}};$('loginCancel').onclick=()=>{$('loginPw').value='';$('loginDialog').close();};$('loginGo').onclick=async()=>{const b=$('loginGo');b.disabled=true;try{await login();}catch(e){$('loginError').textContent=e.message;}finally{b.disabled=false;$('loginPw').value='';}};
-  $('personalBtn').onclick=guard(()=>openProfiles('load'));$('profileLoad').onclick=guard(()=>openProfiles('load'));$('profileSave').onclick=guard(()=>openProfiles('save'));$('profileEdit').onclick=()=>{showTab('salary');msg('기초정보를 입력하고 관리자 기초정보 저장을 누르세요.');};$('logoutBtn').onclick=guard(logout);
+  $('personalBtn').onclick=guard(()=>openProfiles('load'));$('profileLoad').onclick=guard(()=>openProfiles('load'));$('profileSave').onclick=guard(()=>openProfiles('save'));$('profileEdit').onclick=()=>{showTab('salary');msg('기초정보를 입력하고 관리자 정보 저장을 누르세요.');};$('logoutBtn').onclick=guard(logout);
   initialInputs=getInputs();
 
 }
@@ -600,7 +670,7 @@ function renderGrowthRefs(){
 
 function clearPension(){state.pension=null;state.pensionResult=null;$('pensionOut').innerHTML='';$('pensionExport').hidden=true;$('pensionPrint').hidden=true;$('pensionShare').hidden=true;}
 function clearDerived(){state.salaryBaseline=null;state.salaryBaselineResult=null;clearCompareOutput();state.compareEdits={a:[],b:[]};state.compareImported=null;state.compareSignature='';state.integratedPension=null;state.integratedInput=null;state.integrated=false;clearPension();$('compareOut').innerHTML='';$('integratedSummary').innerHTML='';}
-function bonusConfirm(x){if(x.bonusMode==='none')return true;const key=[x.start,x.bonusMode,x.customBonus,x.role,x.grade].join('|');if(state.bonusConfirmed===key)return true;if(!confirm(x.start+'년 기준 성과상여금 또는 직접 입력한 금액을 전 생애에 반영합니다. 호봉·보수 인상에 따라 자동 증가하지 않으며 실제 지급액과 다릅니다. 직급 변경 시 기준등급 금액은 해당 급수의 기준년도 자료로 바뀝니다. 확인하시겠습니까?'))return false;state.bonusConfirmed=key;return true;}
+function bonusConfirm(x){return true;}
 function pensionFormContext(){return $('salaryView').hidden?'independent':'integrated';}
 function readPensionData(){
   const x=getInputs();
@@ -1005,7 +1075,6 @@ function bindLaw17(){
  $('lawReadPart').onclick=guard(lawReadPart17);$('lawPart').onchange=guard(lawReadPart17);$('lawKind').onchange=lawClearProposal17;
  $('lawUsePaste').onchange=()=>{$('lawPaste').hidden=!$('lawUsePaste').checked;lawClearProposal17();};$('lawPaste').oninput=lawClearProposal17;
  $('lawAnalyze').onclick=guard(lawAnalyze17);$('lawApplyDraft').onclick=async()=>{const b=$('lawApplyDraft');b.disabled=true;try{await lawApply17();}catch(e){alert(e.message);b.disabled=!lawProposal17?.applyAllowed;}};$('lawRecordReview').onclick=guard(lawRecord17);
- $('logoutBtn').addEventListener('click',()=>{lawResetDetail17();lawScans17=[];$('lawScanOut').innerHTML='';$('lawOC').value='';$('lawRouter').value='';$('lawSecrets').open=false;});
 }
 
 function init(){
@@ -1040,8 +1109,7 @@ function init(){
   $('loadAdminData').onclick=guard(()=>openYearDraft(false));$('addYear').onclick=guard(()=>openYearDraft(true));
   $('deriveRate').onclick=guard(deriveRate);$('mapRules').onclick=guard(previewRuleMap);$('applyRuleMap').onclick=guard(applyRuleMap);$('previewData').onclick=guard(previewData);$('saveAdminData').onclick=guard(saveAdminData);
   $('rulesPaste').oninput=()=>{ruleMatches=null;$('applyRuleMap').disabled=true;};
-  $('logoutBtn').addEventListener('click',()=>{$('adminDraft').hidden=true;$('integratedBox').hidden=true;state.pensionImported=null;['cBirth','cHire','cQualDate'].forEach(id=>$(id).value='');$('cKind').value='teacher';$('cGrade').value='9';$('cOrigin').value='9';$('cQual').value='none';$('cStep').value='9';$('comparePromotion').value='';$('cImportedHint').textContent='직접 입력하거나 앞서 계산한 본인 정보를 불러오세요.';compareFields();});
-  bindV16();bindLaw17();bind18();bind19();embedUI17();bootV16().then(paint18).catch(bootError);
+  bindV16();bindLaw17();bind18();bind19();bind20();embedUI17();bootV16().then(paint18).catch(bootError);
 }
 /* v1.8 UI and batch law comparison */
 let lawBatch18=[], lawIssues18=[], lawTarget18=0, lawAdminLoaded18=false;
@@ -1165,7 +1233,6 @@ function bind18(){
  $('lawModels').onclick=guard(async()=>{$('lawConfigStatus').textContent='모델 목록 조회 중…';const m=await rpc('lawModels'),current=val('lawModel');$('lawModelSelect').innerHTML='<option value="openrouter/auto">OpenRouter Auto</option>'+m.filter(x=>x.id!=='openrouter/auto').map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name+' · '+x.id+(x.price?' · 출력 $'+(Number(x.price)*1e6).toFixed(3)+'/M 토큰':''))+'</option>').join('')+'<option value="custom">직접 입력</option>';modelSelect18(current);$('lawConfigStatus').textContent=m.length+'개 JSON 지원 모델 · 선택 후 모델 저장';});
  $('lawScan').onclick=guard(scanBatch18);$('lawBatchApply').onclick=guard(applyBatch18);
  $('lawTarget').onchange=()=>{$('lawBatchApply').disabled=true;$('lawBatchOut').innerHTML='';lawBatch18=[];};
- $('logoutBtn').addEventListener('click',()=>{lawAdminLoaded18=false;lawBatch18=[];$('lawBatchOut').innerHTML='';for(const id of ['cKind','cGrade','cOrigin','cQual','cStep','cRaise'])$(id).value='';compareFields();paint18();});
  toggleFields();updateServiceLabels();compareFields();pensionFieldsToggle();paint18();
 }
 
@@ -1271,7 +1338,58 @@ function bind19(){
  $('lawBatchOut').onchange=e=>{const id=e.target.dataset.lawChoice19;if(id){if(e.target.checked)lawChosen19.add(id);else lawChosen19.delete(id);}};
  $('lawRefs19').addEventListener('toggle',()=>{if($('lawRefs19').open)lawRefsLoad19().catch(e=>$('lawScanStatus').textContent=e.message);});
  $('lawSaveRefs19').onclick=guard(lawRefsSave19);
- $('logoutBtn').addEventListener('click',()=>lawReset19());
+}
+
+/* v2.0: role-specific profile actions and a single header control. All credentials stay in RAM. */
+let loggingOut20=false;
+function menu20(open){
+ const visible=!!open&&!!state.token&&!embedded17&&!loggingOut20;
+ $('adminMenu').hidden=!visible;$('adminBtn').setAttribute('aria-expanded',String(visible));
+}
+function paintSession20(c){
+ // Older backend has no admin flag; the supplied v2.0 backend validates both session types.
+ if(state.token&&c?.admin===false){state.token=null;state.adminData=null;state.preview=null;lawReset19();if(!$('adminView').hidden)showTab('salary');}
+ if(state.userToken&&c?.member===false&&c?.admin!==undefined){state.userToken=null;state.memberName20='';}
+ const admin=!!state.token,member=!!state.userToken;
+ $('myMember').textContent=admin?'관리자 접속 중':member?(state.memberName20||'회원')+'님 접속':'';
+ $('myMember').hidden=embedded17||(!admin&&!member);
+ $('logoutBtn').hidden=embedded17||(!admin&&!member);
+ $('memberActions20').hidden=embedded17||admin;
+ $('profileActions').hidden=embedded17||!admin;
+ $('personalBtn').hidden=embedded17||!admin;
+ $('adminTab').hidden=!admin;
+ if(!admin)menu20(false);
+}
+async function logout20(){
+ if(loggingOut20)return;loggingOut20=true;
+ menu20(false);
+ // Start the request before discarding its in-memory authentication fields.
+ const request=rpc('logoutAll20');
+ $('appShell').hidden=true;$('sharedView').hidden=true;$('accessGate').hidden=false;
+ $('gateTitle').textContent='로그아웃 중';$('gateStatus').textContent='접속을 종료하고 홈으로 이동합니다.';
+ $('gateFields').hidden=true;$('gateRetry').hidden=true;
+ $('myMember').hidden=true;$('adminBtn').hidden=true;$('logoutBtn').hidden=true;
+ let ok=false,timer;
+ try{await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('종료 확인 시간 초과')),20000);})]);ok=true;}
+ catch(e){/* Reload even on a network error; warn if server revocation was not confirmed. */}
+ finally{
+  clearTimeout(timer);
+  state.token=null;state.userToken=null;state.accessToken=null;state.memberName20='';
+  if(!ok&&typeof alert==='function')alert('이 화면의 접속 정보는 초기화됩니다. 서버 접속 종료는 확인하지 못했습니다.');
+  // Discard all DOM and JS state, including personal data and shared-result parameters.
+  window.location.replace(window.location.pathname);
+ }
+}
+function bind20(){
+ $('adminBtn').onclick=()=>{if(loggingOut20)return;if(state.token)menu20($('adminMenu').hidden);else{$('loginError').textContent='';$('loginDialog').showModal();}};
+ $('personalBtn').onclick=guard(()=>{menu20(false);return openProfiles('load');});
+ $('adminSettings20').onclick=()=>{menu20(false);showTab('admin');};
+ $('logoutBtn').onclick=guard(logout20);
+ $('deleteInputs20').onclick=guard(()=>openProfiles('delete'));
+ document.addEventListener('click',e=>{if(e.target?.closest&&!e.target.closest('.header-tools'))menu20(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu20(false);});
+ // Prevent a back/forward-cache snapshot from restoring the previously logged-in screen.
+ window.addEventListener?.('pageshow',e=>{if(e.persisted)window.location.reload();});
 }
 
 if(typeof document!=='undefined')init();
